@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio personnel et projets">
+    <title>Mon Portfolio | Étudiant</title>
+
+    <style>
+        /* GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            color: #252525;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #7775db;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: #555;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #7775db;
+        }
+
+        /* ACCUEIL */
+        .hero {
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 80px 0;
+        }
+
+        .hero-label {
+            color: #7775db;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 65px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #7775db;
+        }
+
+        .hero p {
+            color: #666;
+            max-width: 600px;
+            margin-bottom: 30px;
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #7775db;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5e5bc0;
+            transform: translateY(-2px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .about {
+            background: #f0f0f8;
+        }
+
+        .about-content {
+            max-width: 750px;
+        }
+
+        /* COMPETENCES */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .skill {
+            background: white;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-5px);
+            border-color: #7775db;
+        }
+
+        .skill h3 {
+            margin-bottom: 8px;
+        }
+
+        .skill p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* PROJETS */
+        .projects {
+            background: #f0f0f8;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 28px;
+            border-radius: 8px;
+            border: 1px solid #eeeeee;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        }
+
+        .project-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #eeeeff;
+            color: #6664c5;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 3px;
+        }
+
+        /* PARCOURS */
+        .timeline {
+            border-left: 2px solid #7775db;
+            padding-left: 25px;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+        }
+
+        .timeline-item h3 {
+            font-size: 18px;
+        }
+
+        .timeline-item span {
+            color: #7775db;
+            font-size: 14px;
+        }
+
+        .timeline-item p {
+            color: #777;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #f0f0f8;
+            text-align: center;
+        }
+
+        .contact p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #252525;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#accueil" class="logo">Mon<span>Portfolio.</span></a>
+
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#competences">Compétences</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ACCUEIL -->
+    <main>
+        <section class="container hero" id="accueil">
+            <span class="hero-label">Bienvenue sur mon portfolio</span>
+
+            <h1>Bonjour, je suis <span>[Ton prénom]</span>.</h1>
+
+            <p>
+                Étudiant(e) en [nom de ta formation],
+                passionné(e) par le numérique, la création
+                et le développement de projets.
+                Découvrez mon parcours et mes réalisations.
+            </p>
+
+            <a href="#projets" class="btn">Découvrir mes projets</a>
+        </section>
+
+        <!-- A PROPOS -->
+        <section class="about" id="apropos">
+            <div class="container">
+                <h2 class="section-title">À propos de moi</h2>
+
+                <div class="about-content">
+                    <p>
+                        Je suis actuellement étudiant(e) en
+                        <strong>[nom de ta formation]</strong>.
+
+                        Curieux(se), motivé(e) et sérieux(se),
+                        j'aime apprendre de nouvelles choses
+                        et développer mes compétences.
+
+                        Ce portfolio a pour objectif de présenter
+                        mon parcours, mes compétences ainsi que
+                        les différents projets que j'ai réalisés
+                        durant ma formation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPETENCES -->
+        <section id="competences">
+            <div class="container">
+                <h2 class="section-title">Mes compétences</h2>
+
+                <p class="section-description">
+                    Voici quelques compétences que je développe
+                    durant ma formation.
+                </p>
+
+                <div class="skills-grid">
+
+                    <div class="skill">
+                        <h3>HTML</h3>
+                        <p>Structure et organisation des pages web.</p>
+                    </div>
+
+                    <div class="skill">
+                        <h3>CSS</h3>
+                        <p>Mise en forme et design des sites web.</p>
+                    </div>
+
+                    <div class="skill">
+                        <h3>JavaScript</h3>
+                        <p>Découverte de l'interactivité web.</p>
+                    </div>
+
+                    <div class="skill">
+                        <h3>GitHub</h3>
+                        <p>Gestion et partage de projets informatiques.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETS -->
+        <section class="projects" id="projets">
+            <div class="container">
+                <h2 class="section-title">Mes projets</h2>
+
+                <p class="section-description">
+                    Découvrez quelques exemples de réalisations.
+                </p>
+
+                <div class="projects-grid">
+
+                    <div class="project-card">
+                        <h3>Projet 01</h3>
+                        <p>
+                            [Présente ici un premier projet réalisé
+                            durant tes études. Explique son objectif.]
+                        </p>
+                        <span class="project-tag">HTML</span>
+                        <span class="project-tag">CSS</span>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Projet 02</h3>
+                        <p>
+                            [Présente ici un deuxième projet,
+                            les difficultés rencontrées et
+                            ce que tu as appris.]
+                        </p>
+                        <span class="project-tag">Informatique</span>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Projet 03</h3>
+                        <p>
+                            [Ajoute ici une autre réalisation,
+                            un exercice ou un travail de groupe.]
+                        </p>
+                        <span class="project-tag">Projet étudiant</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PARCOURS -->
+        <section id="parcours">
+            <div class="container">
+                <h2 class="section-title">Mon parcours</h2>
+
+                <p class="section-description">
+                    Mon parcours scolaire et professionnel.
+                </p>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+                        <span>[Année - Aujourd'hui]</span>
+                        <h3>[Formation actuelle]</h3>
+                        <p>[Nom de l'établissement]</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span>[Année]</span>
+                        <h3>[Diplôme précédent]</h3>
+                        <p>[Nom de l'établissement]</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title">Me contacter</h2>
+
+                <p>
+                    Vous souhaitez échanger avec moi ?
+                    N'hésitez pas à me contacter.
+                </p>
+
+                <a href="mailto:tonadresse@email.com" class="btn">
+                    Envoyer un email
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 - [Ton prénom] | Mon Portfolio</p>
+        <p>Réalisé avec HTML et CSS</p>
+    </footer>
+
+</body>
+</html>
